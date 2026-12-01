@@ -1,0 +1,11 @@
+project: savantenvs/nvc
+target: nvc-vhdl-run
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/nvc-vhdl-run/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz/bin/nvc --work=work:/tmp/nvc-work --std=2008 -a --no-save @@ -e --no-save top -r --stop-time=1us --stop-delta=1000
+    afl: true
+    env:
+      NVC_LIBPATH: /mayhem/build/fuzz/lib
+    timeout: 10

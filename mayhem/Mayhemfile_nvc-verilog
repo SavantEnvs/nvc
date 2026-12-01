@@ -1,0 +1,12 @@
+project: savantenvs/nvc
+target: nvc-verilog
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/nvc-verilog/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz/bin/nvc --work=work:/tmp/nvc-work -a --no-save input.sv
+    afl: true
+    filepath: input.sv
+    env:
+      NVC_LIBPATH: /mayhem/build/fuzz/lib
+    timeout: 10
